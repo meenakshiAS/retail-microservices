@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Wow Flavors Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-dark bg-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">Wow Flavors</a>
+    </div>
+  </nav>
+
+  <!-- Dashboard Cards -->
+  <div class="container mt-4">
+    <div class="row text-center">
+      <div class="col-md-4">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5>Customers</h5>
+            <p>Total: {{ customers_count }}</p>
+                <a href="{% url 'customers_list' %}" class="btn btn-primary">Manage</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5>Orders</h5>
+            <p>Total: {{ orders_count }}</p>
+                <a href="{% url 'orders_list' %}" class="btn btn-success">Manage</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5>Stock</h5>
+            <p>Total: {{ stock_count }}</p>
+                <a href="{% url 'stock_list' %}" class="btn btn-warning">Manage</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

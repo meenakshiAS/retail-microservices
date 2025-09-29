@@ -1,0 +1,25 @@
+{% extends "dashboard/base.html" %}
+
+{% block content %}
+  <h2>Stock</h2>
+  <a href="{% url 'add_stock' %}" class="btn btn-primary mb-3">+ Add Stock</a>
+  <table class="table table-striped">
+    <thead>
+      <tr><th>ID</th><th>Item Name</th><th>Quantity</th><th>Price</th></tr>
+    </thead>
+    <tbody>
+      {% for s in stock %}
+      <tr>
+        <td>{{ s.id}}</td>
+        <td>{{ s.item_name }}</td>
+        <td>{{ s.quantity }}</td>
+        <td>{{ s.price }}</td>
+        <td>
+          <a href="{% url 'edit_stock' s.id %}" class="btn btn-sm btn-warning">Edit</a>
+          <a href="{% url 'delete_stock' s.id %}" class="btn btn-sm btn-danger">DEL</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
